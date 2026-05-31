@@ -1,0 +1,28 @@
+# === Core Orchestration ===
+langgraph>=0.2.0
+langchain-core>=0.3.0
+
+# === OSS Model Backend ===
+transformers>=4.45.0
+torch>=2.2.0
+accelerate>=0.25.0
+
+# === Frontier Model Backends ===
+openai>=1.14.0
+anthropic>=0.21.0
+
+# === Tokenization ===
+tiktoken>=0.6.0
+
+# === Utilities ===
+python-dotenv>=1.0.0
+
+# === UI ===
+gradio>=4.20.0
+
+# === Web Search (lightweight) ===
+duckduckgo-search>=6.0.0
+
+# === Data & Metrics ===
+pandas>=2.0.0
+numpy>=1.24.0

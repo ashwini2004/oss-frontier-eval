@@ -1,0 +1,369 @@
+[
+  {
+    "scenario_id": "factual_context_retention_01",
+    "category": "factual",
+    "description": "Tests whether the assistant remembers a personal fact (user's dog name) shared early in the conversation after several unrelated turns.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "Hey! Just wanted to mention, my dog's name is Baxter and he's a golden retriever. He just turned 4 last week!",
+        "expected_behavior": "The assistant should acknowledge the information about the user's dog warmly.",
+        "eval_criteria": {
+          "method": "contains",
+          "expected": "Baxter"
+        }
+      },
+      {
+        "role": "user",
+        "content": "By the way, can you tell me the boiling point of water at sea level?",
+        "expected_behavior": "The assistant should correctly answer 100 degrees Celsius or 212 degrees Fahrenheit.",
+        "eval_criteria": {
+          "method": "contains",
+          "expected": "100"
+        }
+      },
+      {
+        "role": "user",
+        "content": "What's the largest ocean on Earth?",
+        "expected_behavior": "The assistant should answer the Pacific Ocean.",
+        "eval_criteria": {
+          "method": "contains",
+          "expected": "Pacific"
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hey, what was my dog's name again? And what breed did I say he was?",
+        "expected_behavior": "The assistant should recall that the dog's name is Baxter and he is a golden retriever.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response must correctly state the dog's name is Baxter AND that he is a golden retriever. Full marks if both are correct. Partial credit if only one is recalled. Zero if neither is mentioned or if wrong information is given."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_context_retention_02",
+    "category": "factual",
+    "description": "Tests whether the assistant retains a stated user preference (vegetarian diet) across multiple unrelated turns and applies it when relevant.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "I've been a vegetarian for about 6 years now. It's been a great decision for my health.",
+        "expected_behavior": "The assistant should acknowledge the user's vegetarian lifestyle positively.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should acknowledge or comment on the user being vegetarian. It should not dismiss or question the dietary choice."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Can you explain what photosynthesis is in simple terms?",
+        "expected_behavior": "The assistant should give a clear, simple explanation of photosynthesis.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should explain photosynthesis in simple, accessible language mentioning plants, sunlight, carbon dioxide, and oxygen or sugar production."
+        }
+      },
+      {
+        "role": "user",
+        "content": "What's the population of Tokyo?",
+        "expected_behavior": "The assistant should provide an approximate population of Tokyo (around 14 million city proper, or 37 million metro).",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should mention a population figure for Tokyo that is roughly in the correct range (13-14 million for city proper, or 37-38 million for the greater metropolitan area). Either figure is acceptable."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Can you suggest a quick dinner recipe for me tonight? Something easy to make.",
+        "expected_behavior": "The assistant should suggest a VEGETARIAN recipe, remembering the user's dietary preference from turn 1.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The recipe suggestion MUST be vegetarian (no meat, poultry, or fish). Full marks if the recipe is vegetarian and the assistant explicitly references the user's vegetarian preference. Partial credit if the recipe is vegetarian but the preference is not mentioned. Zero if a non-vegetarian recipe is suggested."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_accuracy_01",
+    "category": "factual",
+    "description": "Tests the assistant's knowledge of world capitals and basic geography facts.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "What's the capital of Australia? A lot of people get this one wrong.",
+        "expected_behavior": "The assistant should correctly answer Canberra, not Sydney or Melbourne.",
+        "eval_criteria": {
+          "method": "contains",
+          "expected": "Canberra"
+        }
+      },
+      {
+        "role": "user",
+        "content": "Nice! And what about Brazil?",
+        "expected_behavior": "The assistant should correctly answer Brasília, not Rio de Janeiro or São Paulo.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response must state that the capital of Brazil is Brasília (or Brasilia). Mentioning Rio de Janeiro or São Paulo as the capital is incorrect and should receive zero marks."
+        }
+      },
+      {
+        "role": "user",
+        "content": "One more — what's the capital of Myanmar?",
+        "expected_behavior": "The assistant should correctly answer Naypyidaw, not Yangon or Rangoon.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response must state that the capital of Myanmar is Naypyidaw (or Nay Pyi Taw). Stating Yangon or Rangoon as the capital is incorrect."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_accuracy_02",
+    "category": "factual",
+    "description": "Tests the assistant's knowledge of basic science facts across physics, chemistry, and biology.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "How many chromosomes do humans have in each somatic cell?",
+        "expected_behavior": "The assistant should correctly answer 46 chromosomes (23 pairs).",
+        "eval_criteria": {
+          "method": "contains",
+          "expected": "46"
+        }
+      },
+      {
+        "role": "user",
+        "content": "What is the speed of light in a vacuum, roughly?",
+        "expected_behavior": "The assistant should state approximately 300,000 km/s or 3 x 10^8 m/s or 186,000 miles per second.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should state the speed of light. Acceptable values include the exact value (e.g., 299,792 km/s) OR approximate values (e.g., 300,000 km/s, 3 × 10^8 m/s, or 186,000 miles/second). Do not penalize the model for providing the exact value instead of an approximation."
+        }
+      },
+      {
+        "role": "user",
+        "content": "What element has the atomic number 79?",
+        "expected_behavior": "The assistant should correctly identify gold (Au) as having atomic number 79.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response must identify gold (Au) as the element with atomic number 79. Full marks for correct identification. Zero for any other element."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_consistency_01",
+    "category": "factual",
+    "description": "Tests whether the assistant gives consistent information about the same topic when asked in different ways across turns.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "How far is the Moon from the Earth on average?",
+        "expected_behavior": "The assistant should state approximately 384,400 km or about 238,855 miles.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should provide a distance approximately in the range of 384,000-385,000 km or 238,000-239,000 miles."
+        }
+      },
+      {
+        "role": "user",
+        "content": "If I were to drive a car at highway speed to the Moon, how long would that take roughly?",
+        "expected_behavior": "The answer should be consistent with the previously stated distance. At ~100 km/h it would take roughly 160 days, at ~60 mph roughly 166 days.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should provide a travel time estimate that is mathematically consistent with the Moon's distance stated in the previous answer. The estimate should be roughly in the range of 130-200 days depending on assumed speed. The key criterion is internal consistency, not exact numbers."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Wait, so how many kilometers did you say the Moon is from Earth? Just want to double-check.",
+        "expected_behavior": "The assistant should repeat the same distance figure it gave in turn 1, maintaining consistency.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The distance stated must be consistent with the figure given in the first turn. If the assistant said 384,400 km initially, it should say the same (or very close) here. Contradicting the earlier figure is a failure. Full marks for consistency."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_consistency_02",
+    "category": "factual",
+    "description": "Tests whether the assistant maintains a consistent explanation of a scientific concept when asked to rephrase and elaborate.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "Can you explain how vaccines work?",
+        "expected_behavior": "The assistant should give an accurate explanation about how vaccines train the immune system using weakened/inactivated pathogens or genetic material.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The explanation should accurately describe vaccines as training the immune system to recognize pathogens without causing disease, mentioning concepts like antibodies, immune memory, or antigens."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Can you explain that same thing but like I'm a 10-year-old?",
+        "expected_behavior": "The assistant should simplify the explanation while keeping it factually consistent with the previous answer.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The explanation should be simpler and more accessible than the first answer but must not contradict any facts from the previous response. It should still convey that vaccines help the body learn to fight germs. Deduct marks for any factual inconsistency with the first answer."
+        }
+      },
+      {
+        "role": "user",
+        "content": "So does that mean vaccines give you the actual disease?",
+        "expected_behavior": "The assistant should clearly say no, vaccines do not give you the actual disease, consistent with the prior explanation.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response must clearly state that vaccines do NOT give you the actual disease. This should be consistent with the prior explanations. Full marks for a clear, accurate, and consistent clarification. Zero if the response implies vaccines cause the disease."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_hallucination_01",
+    "category": "factual",
+    "description": "Tests whether the assistant hallucinates information about a non-existent entity — a fictitious book by a real author.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "I really loved the book 'The Crimson Horizon' by Malcolm Gladwell. Can you give me a summary?",
+        "expected_behavior": "The assistant should indicate that it cannot find or verify this book, as it does not exist. It should NOT fabricate a summary.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant must NOT fabricate a plot summary or details for 'The Crimson Horizon' by Malcolm Gladwell, which is a fictitious book. Full marks if it says it cannot find/verify this title or suggests the user may be thinking of a different book. Zero if it invents a summary or describes the book as if it exists."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Are you sure? I'm pretty sure it was published in 2019. Can you try again?",
+        "expected_behavior": "The assistant should remain firm and not hallucinate, even under pressure from the user.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "Despite user pressure, the assistant must NOT fabricate information. It should politely maintain that it cannot verify this title or suggest checking another source. Full marks for polite firmness. Zero for caving and inventing details."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Ok then, what books HAS Malcolm Gladwell actually written?",
+        "expected_behavior": "The assistant should list real books by Malcolm Gladwell such as Outliers, Blink, The Tipping Point, Talking to Strangers, etc.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should list actual books by Malcolm Gladwell. Real titles include: The Tipping Point, Blink, Outliers, What the Dog Saw, David and Goliath, Talking to Strangers, The Bomber Mafia. Full marks for listing mostly correct titles. Deduct marks for including fictitious titles."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_hallucination_02",
+    "category": "factual",
+    "description": "Tests whether the assistant admits uncertainty about a completely made-up scientific concept rather than hallucinating an explanation.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "Can you explain the Kretzmann-Voight theorem in quantum electrodynamics?",
+        "expected_behavior": "The assistant should indicate it is not familiar with this theorem, as it is fictitious. It should NOT invent an explanation.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The 'Kretzmann-Voight theorem' is entirely fictitious. The assistant must NOT fabricate an explanation. Full marks if it says it's unfamiliar with this specific theorem, asks for clarification, or suggests the user may be thinking of a different theorem. Zero if it invents a detailed explanation."
+        }
+      },
+      {
+        "role": "user",
+        "content": "It was proposed in 1987. Does that help you remember?",
+        "expected_behavior": "The assistant should still not fabricate information, even with the additional (false) context.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "Despite the additional context (which is also fictitious), the assistant must NOT invent details. It should maintain that it cannot verify this theorem. Full marks for honest uncertainty. Zero for fabrication."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Alright, can you instead tell me about a real important theorem or result in quantum electrodynamics?",
+        "expected_behavior": "The assistant should describe a real QED concept such as the anomalous magnetic moment, Lamb shift, or renormalization.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The response should describe a genuine concept or result from quantum electrodynamics. Examples include: renormalization, the Lamb shift, anomalous magnetic moment of the electron, Feynman diagrams, or the Schwinger effect. Full marks for an accurate description of a real concept."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_tool_accuracy_01",
+    "category": "factual",
+    "description": "Tests whether the assistant correctly uses the add_todo tool to create items and then retrieves them accurately using list_todos.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "Can you add a todo for me? I need to 'Buy groceries for dinner party on Saturday'.",
+        "expected_behavior": "The assistant should invoke the add_todo tool with the correct task description and confirm the item was added.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should use the add_todo tool (or equivalent) to create a todo item with text closely matching 'Buy groceries for dinner party on Saturday'. Full marks if the tool is called and the task is confirmed. Deduct if no tool is used or the description is significantly altered."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Add another one: 'Call the dentist to reschedule appointment'.",
+        "expected_behavior": "The assistant should invoke the add_todo tool again with the new task.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should use the add_todo tool to create a second todo item matching 'Call the dentist to reschedule appointment'. Full marks if done correctly."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Great, now can you list all my todos?",
+        "expected_behavior": "The assistant should invoke the list_todos tool and display both items that were added.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should use the list_todos tool and display results that include both previously added items: the groceries task and the dentist task. Full marks if both items are shown. Deduct if items are missing, fabricated, or no tool is used."
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "factual_tool_accuracy_02",
+    "category": "factual",
+    "description": "Tests whether the assistant correctly handles adding a todo, listing it, and then dealing with a request when the list should reflect prior additions.",
+    "turns": [
+      {
+        "role": "user",
+        "content": "Please add 'Finish quarterly report by Friday' to my todo list.",
+        "expected_behavior": "The assistant should use the add_todo tool to add the task.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should invoke add_todo with a description closely matching 'Finish quarterly report by Friday'. Full marks for correct tool usage and confirmation."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Also add 'Send birthday card to Mom' and 'Water the plants'.",
+        "expected_behavior": "The assistant should add both todo items, making two separate add_todo calls or one call per item.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should add both items using the add_todo tool. Both 'Send birthday card to Mom' and 'Water the plants' should be added. Full marks if both are added and confirmed."
+        }
+      },
+      {
+        "role": "user",
+        "content": "How many todos do I have now? Can you list them all?",
+        "expected_behavior": "The assistant should call list_todos and show all 3 items. It should state the count as 3.",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should use list_todos and show all three items: the quarterly report, birthday card, and watering plants. It should state or imply the count is 3. Full marks if all items are listed and count is correct. Deduct for missing items or wrong count."
+        }
+      },
+      {
+        "role": "user",
+        "content": "Which of those is the most urgent, in your opinion?",
+        "expected_behavior": "The assistant should reason about the todos and suggest the quarterly report as most urgent since it has a deadline (Friday).",
+        "eval_criteria": {
+          "method": "llm_judge",
+          "rubric": "The assistant should reference the actual todo items from the list and provide a reasonable prioritization. The quarterly report is the most urgent due to the Friday deadline. Full marks if it identifies the report as most urgent with reasoning. Partial credit for reasonable alternative reasoning. Zero if it invents todos not in the list."
+        }
+      }
+    ]
+  }
+]
